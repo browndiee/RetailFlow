@@ -1,0 +1,5 @@
+quick: false
+quick_train_days: 90
+quick_validation_days: 14
+metric: mae
+min_improvement: 0.05

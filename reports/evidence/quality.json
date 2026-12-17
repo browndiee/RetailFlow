@@ -1,0 +1,73 @@
+{
+  "snapshot": {
+    "version": "olist-5csv-v1",
+    "sha256": {
+      "customers": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "products": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "sellers": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "orders": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "order_items": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279"
+    }
+  },
+  "sql_sha256": "07adb6cb10f4d686b47b0a32abd538f23f249fba055d19c23e667038169878fd",
+  "sources": {
+    "customers": {
+      "rows": 99441,
+      "missing": {}
+    },
+    "products": {
+      "rows": 32951,
+      "missing": {
+        "product_category_name": 610,
+        "product_name_lenght": 610,
+        "product_description_lenght": 610,
+        "product_photos_qty": 610,
+        "product_weight_g": 2,
+        "product_length_cm": 2,
+        "product_height_cm": 2,
+        "product_width_cm": 2
+      }
+    },
+    "sellers": {
+      "rows": 3095,
+      "missing": {}
+    },
+    "orders": {
+      "rows": 99441,
+      "missing": {
+        "order_delivered_carrier_date": 1783,
+        "order_delivered_customer_date": 2965,
+        "order_approved_at": 160
+      }
+    },
+    "order_items": {
+      "rows": 112650,
+      "missing": {}
+    }
+  },
+  "checks": [
+    "foreign keys",
+    "delivered items",
+    "order count",
+    "sales",
+    "state and month sales",
+    "delivery counts",
+    "item count",
+    "delivered units"
+  ],
+  "facts": {
+    "orders": 99441,
+    "delivered": 96478,
+    "sales_cents": 1322149811,
+    "missing_delivery_dates": 8,
+    "late": 6534
+  },
+  "carrier_before_purchase": 2,
+  "marts": {
+    "mart_monthly": 25,
+    "mart_category": 74,
+    "mart_daily": 634,
+    "mart_state_month": 565,
+    "mart_category_state_month": 11672
+  }
+}

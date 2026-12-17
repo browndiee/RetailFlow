@@ -1,0 +1,6 @@
+seed: 42
+device: cpu
+data_dir: data
+processed_dir: data/processed
+runs_dir: artifacts/runs
+registry: experiments/registry.csv

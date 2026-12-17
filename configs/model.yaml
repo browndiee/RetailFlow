@@ -1,0 +1,3 @@
+model: ridge
+alpha: 10.0
+history: 28

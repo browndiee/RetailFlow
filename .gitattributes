@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+
+# Preserve the byte-level hashes of the reference run on checkout.
+pipeline.py text eol=crlf
+src/config.py text eol=crlf
+src/main.py text eol=crlf
+src/utils/evidence.py text eol=crlf
+reports/evidence/** text eol=crlf
+*.csv text eol=crlf

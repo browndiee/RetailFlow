@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetailFlow · Olist Brazil</title>
+<style>{{style.css}}</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#087c68" rx="10"/><path d="M9 25V15m8 10V10m8 15V6" stroke="white" stroke-width="4.6" stroke-linecap="round"/><path d="M25 25v-8" stroke="#9ce8ad" stroke-width="4.6" stroke-linecap="round"/></svg>RetailFlow</div>
+  <nav aria-label="Trang báo cáo">
+    <button data-page="overview"><i data-icon="grid"></i>Tổng quan</button>
+    <button data-page="shipping"><i data-icon="truck"></i>Giao hàng</button>
+    <button data-page="category"><i data-icon="box"></i>Danh mục</button>
+  </nav>
+  <span class="source"><svg width="23" height="16" viewBox="0 0 23 16" aria-hidden="true"><rect width="23" height="16" fill="#189957" rx="2"/><path fill="#ffdd63" d="M2 8l9.5-6.3L21 8l-9.5 6.3Z"/><circle fill="#174a83" cx="11.5" cy="8" r="3.8"/><path stroke="white" fill="none" d="M8 7q4 0 7 2"/></svg>Olist Brazil</span>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1 id="heading">Tổng quan kinh doanh</h1><div class="muted" id="summary"></div></div>
+    <div class="filters">
+      <div class="control dates"><i data-icon="calendar"></i><select id="start" aria-label="Từ tháng"></select><span>–</span><select id="end" aria-label="Đến tháng"></select></div>
+      <label class="control"><i data-icon="pin"></i><select id="state" aria-label="Bang khách hàng"></select></label>
+      <button id="reset" class="control" aria-label="Đặt lại bộ lọc" title="Đặt lại bộ lọc"><i data-icon="reset"></i></button>
+      <button id="download" title="Xuất bảng chi tiết đang xem"><i data-icon="download"></i>Xuất CSV</button>
+    </div>
+  </div>
+  <noscript>Bật JavaScript để lọc báo cáo. Có thể mở trực tiếp các CSV trong thư mục output.</noscript>
+  <div id="kpis" aria-live="polite"></div>
+  <div class="panels">
+    <article>
+      <div class="panel-heading"><div><h2 id="chartTitle">Xu hướng theo tháng</h2><span class="muted" id="unit"></span></div>
+        <div id="metric"></div>
+      </div>
+      <div id="chart"></div>
+    </article>
+    <article>
+      <div class="panel-heading"><div><h2 id="rankTitle"></h2><span id="rankUnit" class="muted"></span></div><button id="more">Xem tất cả <i data-icon="arrow"></i></button></div>
+      <div id="ranking"></div>
+    </article>
+  </div>
+  <article class="table">
+    <div class="panel-heading"><div><h2 id="tableTitle"></h2><div id="tableNote" class="muted"></div></div>
+      <label id="searchBox" class="control"><i data-icon="search"></i><input type="search" id="search" placeholder="Tìm danh mục" aria-label="Tìm danh mục"></label>
+      <span id="rowCount"></span>
+    </div>
+    <div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+  </article>
+  <footer><p id="note"></p>Đơn trễ khi ngày nhận sau ngày dự kiến. Doanh số tính tiền hàng đã giao, chưa trừ hoàn tiền và không gồm phí vận chuyển. Các tháng biên có thể thiếu dữ liệu.<br>
+  Nguồn <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist</a> · Tổng hợp bởi RetailFlow · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></footer>
+</main>
+<script type="application/json" id="dataset">{{data}}</script>
+<script>{{app.js}}</script>
+</body>
+</html>

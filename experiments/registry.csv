@@ -1,0 +1,3 @@
+run_id,status,mode,code_version,data_version,split_id,seed,metric,validation_score,artifact_path,started_utc,ended_utc
+20261215T113700Z_ridge_42_359c9cb7,success,quick,670ec4bc0c9656edf96fa272b65f6f6e20981d8e739d10ef5c4f8dabca5fb2f0,olist-5csv-v1,0c4b286e1de041ed,42,mae,15.300071380161214,artifacts/runs/20261215T113700Z_ridge_42_359c9cb7,2026-12-15T11:37:00.551+00:00,2026-12-15T11:37:01.884+00:00
+20261215T113702Z_ridge_42_bbef0495,success,full,670ec4bc0c9656edf96fa272b65f6f6e20981d8e739d10ef5c4f8dabca5fb2f0,olist-5csv-v1,5b1294edeaccd1dc,42,mae,28.13526555672129,artifacts/runs/20261215T113702Z_ridge_42_bbef0495,2026-12-15T11:37:02.653+00:00,2026-12-15T11:37:03.918+00:00

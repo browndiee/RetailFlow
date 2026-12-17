@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetailFlow · Nhật ký dự án</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f9;color:#172e41;font:15px/1.55 "Segoe UI",sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:32px 4%}h1{font-size:30px;letter-spacing:-.8px;margin:6px 0}
+p{margin:0;color:#53687b}a,strong{color:#077b66}header,article{background:white;border:1px solid #dfe7ec;border-radius:13px;padding:22px}
+nav,.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}
+nav{margin-bottom:0}a,button{font-size:14px;font-weight:600}a{margin-right:12px}
+button,input,select{background:white;font:inherit;border:1px solid #d6dfe7;padding:8px 12px;border-radius:8px;color:inherit;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#086956;color:white;border-color:#086956}
+input{flex:1;min-width:220px}
+article{margin:12px 0;overflow-wrap:anywhere}h2{font-size:16px;margin:9px 0}
+small{display:block;color:#547084}b{color:#157564}b.failed{color:#b34725}
+pre{white-space:pre-wrap;font:14px/1.6 "Segoe UI",sans-serif;margin:5px 0;color:#344e61;max-height:390px;overflow:auto}
+</style>
+<main>
+<header><strong>RetailFlow / Nhật ký dự án</strong><h1>Yêu cầu và lịch sử chạy</h1>
+<p>Giờ Việt Nam · Mới nhất ở trên. Mục hồi cứu ghi thời điểm bổ sung, có thể khác thời điểm thực hiện. Prompt mẫu là gợi ý cho lần sau.</p>
+<nav><a href="../output/dashboard.html">Dashboard</a><a href="../powerbi/RetailFlow.pbip">Power BI</a><a href="../experiments/registry.csv">Thí nghiệm</a><a href="activity.jsonl">Nhật ký gốc</a></nav>
+</header><div class="filters" id="filters"></div><div class="filters"><input type="search" placeholder="Tìm prompt, lệnh, lỗi, mã lần chạy…" aria-label="Tìm kiếm"><select aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option value="failed">Có lỗi</option><option value="success">Thành công</option><option value="retrospective">Hồi cứu</option></select><span id="count"></span></div><div id="events"></div></main>
+<script>
+const items={{events}};
+const types={all:"Tất cả",prompt:"Prompt đã gửi",template:"Prompt mẫu",work:"Quy trình",command:"Lệnh chạy",run:"Thí nghiệm"};
+const statuses={info:"Ghi chú",retrospective:"Hồi cứu",failed:"Lỗi",started:"Bắt đầu",success:"Thành công"};
+const find=s=>document.querySelector(s);
+const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
+let kind="all";
+function render(){
+ const list=find("#events");list.replaceChildren();
+ const q=find("input").value.trim().toLowerCase(),state=find("select").value;
+ for(const button of find("#filters").children) button.setAttribute("aria-pressed",kind===button.value);
+ for(const [i,r] of [...items.entries()].reverse()){
+  if((kind!=="all"&&r.kind!==kind)||(state&&state!==r.status)||!Object.values(r).join(" ").toLowerCase().includes(q))continue;
+  const box=make("article",""),time=new Date(r.utc).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
+  const flag=make("b",types[r.kind]+" · "+statuses[r.status]);flag.className=r.status;
+  box.append(flag,make("small","#"+(i+1)+" · "+time+" · "+r.run_id),make("h2",r.title),make("pre",r.detail));
+  if(/^[a-zA-Z0-9_-]+$/.test(r.run_id)){
+    const link=make("a","Mở thư mục bằng chứng");link.href="../artifacts/runs/"+r.run_id+"/";box.append(link);
+  }
+  list.append(box);
+ }
+ find("#count").textContent=list.children.length+" / "+items.length+" mục";
+}
+for(const [k,v] of Object.entries(types)){
+ const b=make("button",v);b.value=k;b.onclick=()=>{kind=k;render()};find("#filters").append(b);
+}
+find("input").oninput=find("select").onchange=render;render();
+</script></html>

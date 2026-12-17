@@ -1,0 +1,8 @@
+{
+  "run_id": "20261215T113702Z_ridge_42_bbef0495",
+  "split_id": "5b1294edeaccd1dc",
+  "metric": "mae",
+  "min_improvement": 0.05,
+  "sha256": "a61096912409e4e5e0bbd8b5b61321f04176689de2b9345202c3fece75160244",
+  "code_version": "670ec4bc0c9656edf96fa272b65f6f6e20981d8e739d10ef5c4f8dabca5fb2f0"
+}
